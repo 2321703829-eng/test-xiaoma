@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f7f7f2;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center rounded bg-ink px-5 text-sm font-semibold text-paper transition hover:bg-marine;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center rounded border border-line bg-white px-5 text-sm font-semibold text-ink transition hover:border-ink;
+  }
+
+  .icon-button {
+    @apply grid h-10 w-10 place-items-center rounded border border-line bg-white text-ink transition hover:border-ink;
+  }
+
+  .nav-link {
+    @apply transition hover:text-ink;
+  }
+
+  .section-kicker {
+    @apply text-sm font-semibold uppercase tracking-[0.16em] text-flame;
+  }
+
+  .section-title {
+    @apply mt-2 text-3xl font-semibold leading-tight md:text-4xl;
+  }
+
+  .tab-button {
+    @apply whitespace-nowrap rounded px-3 py-2 text-sm font-medium text-ink/60 transition hover:bg-white hover:text-ink;
+  }
+
+  .tab-button-active {
+    @apply bg-ink text-paper hover:bg-ink hover:text-paper;
+  }
+}
