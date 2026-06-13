@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { TemplateItem } from '../types';
 
 type ProjectTemplatesProps = {
@@ -5,6 +6,13 @@ type ProjectTemplatesProps = {
 };
 
 export function ProjectTemplates({ templates }: ProjectTemplatesProps) {
+  const [activeStatus, setActiveStatus] = useState('全部模板');
+  const templateStatuses = ['全部模板', ...Array.from(new Set(templates.map((template) => template.status)))];
+  const visibleTemplates =
+    activeStatus === '全部模板'
+      ? templates
+      : templates.filter((template) => template.status === activeStatus);
+
   return (
     <section id="templates" className="bg-ink py-12 text-paper">
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
@@ -18,8 +26,32 @@ export function ProjectTemplates({ templates }: ProjectTemplatesProps) {
           </p>
         </div>
 
+        <div className="mt-6 flex flex-col gap-3 border-y border-paper/10 py-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex gap-2 overflow-x-auto">
+            {templateStatuses.map((status) => {
+              const isActive = status === activeStatus;
+
+              return (
+                <button
+                  className={
+                    isActive
+                      ? 'whitespace-nowrap rounded bg-paper px-3 py-2 text-sm font-semibold text-ink'
+                      : 'whitespace-nowrap rounded border border-paper/20 px-3 py-2 text-sm font-semibold text-paper/70 transition hover:border-paper/50 hover:text-paper'
+                  }
+                  key={status}
+                  onClick={() => setActiveStatus(status)}
+                  type="button"
+                >
+                  {status}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-sm text-paper/60">当前显示 {visibleTemplates.length} 个模板</p>
+        </div>
+
         <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {templates.map((template) => {
+          {visibleTemplates.map((template) => {
             const Icon = template.icon;
 
             return (
